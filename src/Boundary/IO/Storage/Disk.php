@@ -15,8 +15,9 @@ namespace FireHub\Core\Boundary\IO\Storage;
 
 use FireHub\Core\Boundary\IO\Stream\Readable;
 use FireHub\Core\Type\ {
-    Media\MediaType, Temporal\DateTime
+    Hash\Digest, Media\MediaType, Temporal\DateTime
 };
+use FireHub\Core\Meta\Enum\Hash\Algorithm;
 
 /**
  * ### Storage disk
@@ -612,5 +613,32 @@ interface Disk {
      * @return bool True if MIME type detection is supported, false otherwise.
      */
     public function isMimeTypeAware ():bool;
+
+    /**
+     * ### Gets the checksum of a stored object
+     *
+     * Retrieves or calculates a checksum representing the complete contents of the stored object.
+     * @since 1.0.0
+     *
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * Logical path of the stored object.
+     * </p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm [optional] <p>
+     * Hashing algorithm used to calculate the checksum.
+     * </p>
+     *
+     * @return \FireHub\Core\Type\Hash\Digest Checksum of the stored object.
+     */
+    public function checksum (string|Path $path, Algorithm $algorithm = Algorithm::SHA256):Digest;
+
+    /**
+     * ### Checks whether the disk supports checksum retrieval
+     *
+     * Determines whether the underlying storage driver supports retrieving or calculating checksums of stored objects.
+     * @since 1.0.0
+     *
+     * @return bool True if the disk supports checksum retrieval, false otherwise.
+     */
+    public function isChecksumAware ():bool;
 
 }
