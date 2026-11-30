@@ -641,4 +641,46 @@ interface Disk {
      */
     public function isChecksumAware ():bool;
 
+    /**
+     * ### Gets the total storage capacity
+     *
+     * Returns the total capacity of the storage resource represented by the underlying driver.
+     * @since 1.0.0
+     *
+     * @return null|non-negative-int Total storage capacity in bytes, or null if unknown, unavailable, or unlimited.
+     */
+    public function capacity ():?int;
+
+    /**
+     * ### Gets the available storage space
+     *
+     * Returns the storage space available for additional data.
+     * @since 1.0.0
+     *
+     * @return null|non-negative-int Available storage space in bytes, or null if unknown, unavailable, or unlimited.
+     */
+    public function freeSpace ():?int;
+
+    /**
+     * ### Gets the used storage space
+     *
+     * Returns the amount of storage space occupied within the storage resource represented by the underlying driver.
+     * @since 1.0.0
+     *
+     * @return null|non-negative-int Used storage space in bytes, or null if unavailable or unknown.
+     */
+    public function usedSpace ():?int;
+
+    /**
+     * ### Checks whether the storage driver supports capacity retrieval
+     *
+     * Indicates whether the underlying storage driver implements the capacity-aware capability.
+     *
+     * This does not guarantee that every storage space measurement is available.
+     * @since 1.0.0
+     *
+     * @return bool True if the underlying storage driver supports capacity retrieval, false otherwise.
+     */
+    public function isCapacityAware ():bool;
+
 }
