@@ -55,6 +55,18 @@ interface Disk {
     public function isLocatable ():bool;
 
     /**
+     * ### Checks whether the storage driver supports object identification
+     *
+     * Indicates whether the underlying storage driver implements the identity-aware capability.
+     *
+     * This does not guarantee that the identity of every storage object can be reliably determined.
+     * @since 1.0.0
+     *
+     * @return bool True if the underlying storage driver supports object identification, false otherwise.
+     */
+    public function isIdentityAware ():bool;
+
+    /**
      * ### Determines whether a stored object exists
      * @since 1.0.0
      *
@@ -77,6 +89,25 @@ interface Disk {
      * @return bool True if the stored object does not exist, false otherwise.
      */
     public function missing (string|Path $path):bool;
+
+    /**
+     * ### Gets the identity of a storage object
+     *
+     * Returns a canonical, opaque identifier representing the underlying storage object independently of the
+     * registered disk name.
+     *
+     * The object does not need to exist for its identity to be determined. Object identities are intended for
+     * comparison rather than direct object access.
+     * @since 1.0.0
+     *
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * Logical path of the storage object.
+     * </p>
+     *
+     * @return null|non-empty-string Canonical object identity, or null if the identity
+     * cannot be reliably determined.
+     */
+    public function identity (string|Path $path):?string;
 
     /**
      * ### Gets the contents of a stored object

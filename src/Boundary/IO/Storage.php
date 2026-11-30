@@ -13,7 +13,9 @@
 
 namespace FireHub\Core\Boundary\IO;
 
-use FireHub\Core\Boundary\IO\Storage\Disk;
+use FireHub\Core\Boundary\IO\Storage\ {
+    Disk, Path
+};
 
 /**
  * ### Storage service
@@ -64,5 +66,65 @@ interface Storage {
      * @return list<non-empty-string> Registered storage disk names.
      */
     public function names ():array;
+
+    /**
+     * ### Copies a stored object between storage disks
+     *
+     * Copies the contents of a stored object from the source disk to the destination disk.
+     *
+     * If both disk names identify the same disk, the operation is delegated to that disk. Otherwise, the object
+     * contents are transferred between the disks.
+     *
+     * An existing destination object is replaced according to the destination disks write semantics.
+     * Storage-specific metadata is not guaranteed to be preserved.
+     * @since 1.0.0
+     *
+     * @param non-empty-string $source_disk <p>
+     * Name of the source storage disk.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $source <p>
+     * Logical path of the source object.
+     * </p>
+     * @param non-empty-string $destination_disk <p>
+     * Name of the destination storage disk.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $destination <p>
+     * Logical path of the destination object.
+     * </p>
+     *
+     * @return void
+     */
+    public function copy (string $source_disk, string|Path $source, string $destination_disk, string|Path $destination):void;
+
+    /**
+     * ### Moves a stored object between storage disks
+     *
+     * Moves a stored object from the source disk to the destination disk.
+     *
+     * If both disk names identify the same disk, the operation is delegated to that disk. Otherwise, the object is
+     * copied to the destination disk and removed from the source disk after the destination write operation succeeds.
+     *
+     * Cross-disk move operations are not atomic. If source removal fails after a successful transfer, the object may
+     * remain available on both disks.
+     *
+     * Storage-specific metadata is not guaranteed to be preserved.
+     * @since 1.0.0
+     *
+     * @param non-empty-string $source_disk <p>
+     * Name of the source storage disk.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $source <p>
+     * Logical path of the source object.
+     * </p>
+     * @param non-empty-string $destination_disk <p>
+     * Name of the destination storage disk.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $destination <p>
+     * Logical path of the destination object.
+     * </p>
+     *
+     * @return void
+     */
+    public function move (string $source_disk, string|Path $source, string $destination_disk, string|Path $destination):void;
 
 }
