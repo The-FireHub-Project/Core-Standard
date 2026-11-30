@@ -29,7 +29,7 @@ use FireHub\Core\Meta\Enum\Hash\Algorithm;
  * Digest identity is determined by both the hashing algorithm and the hexadecimal value.
  * @since 1.0.0
  *
- * @extends \FireHub\Core\Type\StringValue<non-empty-string>
+ * @extends \FireHub\Core\Type\StringValue<non-empty-lowercase-string>
  */
 abstract readonly class Digest extends StringValue {
 
