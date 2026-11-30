@@ -17,7 +17,9 @@ use FireHub\Core\Boundary\IO\Stream\Readable;
 use FireHub\Core\Type\ {
     Hash\Digest, Media\MediaType, Temporal\DateTime
 };
-use FireHub\Core\Meta\Enum\Hash\Algorithm;
+use FireHub\Core\Meta\Enum\ {
+    Hash\Algorithm, IO\Storage\IdentityRelation
+};
 
 /**
  * ### Storage disk
@@ -108,6 +110,32 @@ interface Disk {
      * cannot be reliably determined.
      */
     public function identity (string|Path $path):?string;
+
+    /**
+     * ### Compares the identity of two storage objects
+     *
+     * Determines the relationship between a storage object addressed by this disk and a storage object addressed by
+     * another disk.
+     *
+     * The addressed objects do not need to exist for their identities to be compared.
+     *
+     * Returns an unknown relationship if the underlying storage drivers do not provide sufficient information to
+     * reliably compare the addressed objects.
+     * @since 1.0.0
+     *
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * Logical path of the storage object addressed by this disk.
+     * </p>
+     * @param \FireHub\Core\Boundary\IO\Storage\Disk $other <p>
+     * Storage disk addressing the other storage object.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $other_path <p>
+     * Logical path of the storage object addressed by the other disk.
+     * </p>
+     *
+     * @return \FireHub\Core\Meta\Enum\IO\Storage\IdentityRelation Relationship between the addressed storage objects.
+     */
+    public function compareIdentity (string|Path $path, Disk $other, string|Path $other_path):IdentityRelation;
 
     /**
      * ### Gets the contents of a stored object
