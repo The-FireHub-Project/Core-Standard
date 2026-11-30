@@ -14,7 +14,9 @@
 namespace FireHub\Core\Boundary\IO\Storage;
 
 use FireHub\Core\Boundary\IO\Stream\Readable;
-use FireHub\Core\Type\Temporal\DateTime;
+use FireHub\Core\Type\ {
+    Media\MediaType, Temporal\DateTime
+};
 
 /**
  * ### Storage disk
@@ -590,5 +592,25 @@ interface Disk {
      * @return bool True if metadata retrieval is supported.
      */
     public function isMetadataAware ():bool;
+
+    /**
+     * ### Returns the MIME type of stored object
+     * @since 1.0.0
+     *
+     * @param string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * Logical path of the stored object.
+     * </p>
+     *
+     * @return null|\FireHub\Core\Type\Media\MediaType Detected Internet media type, or null if it cannot be determined.
+     */
+    public function mimeType (string|Path $path):?MediaType;
+
+    /**
+     * ### Checks whether MIME type detection is supported
+     * @since 1.0.0
+     *
+     * @return bool True if MIME type detection is supported, false otherwise.
+     */
+    public function isMimeTypeAware ():bool;
 
 }
