@@ -597,7 +597,7 @@ interface Disk {
      * ### Returns the MIME type of stored object
      * @since 1.0.0
      *
-     * @param string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
      * Logical path of the stored object.
      * </p>
      *
