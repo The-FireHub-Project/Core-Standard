@@ -18,7 +18,7 @@ use FireHub\Core\Type\ {
     Hash\Digest, Media\MediaType, Temporal\DateTime
 };
 use FireHub\Core\Meta\Enum\ {
-    Hash\Algorithm, IO\Storage\IdentityRelation
+    Hash\Algorithm, IO\Storage\IdentityRelation, IO\Storage\TransferSafety
 };
 
 /**
@@ -741,5 +741,37 @@ interface Disk {
      * @return bool True if the underlying storage driver supports capacity retrieval, false otherwise.
      */
     public function isCapacityAware ():bool;
+
+    /**
+     * ### Determines transfer safety
+     *
+     * Determines whether writing to another storage disk may compromise the addressed source storage object.
+     *
+     * Returns an unknown safety assessment if sufficient information cannot be obtained from the underlying storage
+     * drivers.
+     * @since 1.0.0
+     *
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $source <p>
+     * Logical source storage path.
+     * </p>
+     * @param \FireHub\Core\Boundary\IO\Storage\Disk $destination_disk <p>
+     * Destination storage disk.
+     * </p>
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $destination <p>
+     * Logical destination storage path.
+     * </p>
+     *
+     * @return \FireHub\Core\Meta\Enum\IO\Storage\TransferSafety Safety of transferring the source object to the
+     * destination disk.
+     */
+    public function transferSafety (string|Path $source, Disk $destination_disk, string|Path $destination):TransferSafety;
+
+    /**
+     * ### Checks whether transfer safety assessment is supported
+     * @since 1.0.0
+     *
+     * @return bool True if the underlying storage driver supports transfer safety assessments.
+     */
+    public function isTransferAware ():bool;
 
 }
