@@ -774,4 +774,24 @@ interface Disk {
      */
     public function isTransferAware ():bool;
 
+    /**
+     * ### Gets a PHP stream-compatible storage object URL
+     * @since 1.0.0
+     *
+     * @param non-empty-string|\FireHub\Core\Boundary\IO\Storage\Path $path <p>
+     * Logical path of an existing stored object.
+     * </p>
+     *
+     * @return non-empty-string PHP stream-compatible location of the stored object.
+     */
+    public function streamUrl (string|Path $path):string;
+
+    /**
+     * ### Determines whether the disk supports stream URLs
+     * @since 1.0.0
+     *
+     * @return bool True when PHP stream-compatible locations are supported.
+     */
+    public function isStreamUrlAware ():bool;
+
 }
