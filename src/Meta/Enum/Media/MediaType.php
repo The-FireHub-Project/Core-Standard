@@ -53,6 +53,12 @@ enum MediaType:string {
     case APPLICATION_XML = 'application/xml';
 
     /**
+     * ### XHTML document media type
+     * @since 1.0.0
+     */
+    case APPLICATION_XHTML_XML = 'application/xhtml+xml';
+
+    /**
      * ### Form URL-encoded media type
      * @since 1.0.0
      */
