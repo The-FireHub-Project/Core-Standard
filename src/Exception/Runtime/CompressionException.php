@@ -21,4 +21,13 @@ use FireHub\Core\Exception\RuntimeException;
  * Indicates that a data compression operation could not be completed successfully.
  * @since 1.0.0
  */
-abstract class CompressionException extends RuntimeException {}
+class CompressionException extends RuntimeException {
+
+    /**
+     * @inheritDoc
+     *
+     * @since 1.0.0
+     */
+    protected const string DEFAULT_MESSAGE = 'The provided data cannot be compressed.';
+
+}

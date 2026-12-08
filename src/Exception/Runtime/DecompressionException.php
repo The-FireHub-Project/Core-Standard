@@ -21,4 +21,13 @@ use FireHub\Core\Exception\RuntimeException;
  * Indicates that a data decompression operation could not be completed successfully.
  * @since 1.0.0
  */
-abstract class DecompressionException extends RuntimeException {}
+class DecompressionException extends RuntimeException {
+
+    /**
+     * @inheritDoc
+     *
+     * @since 1.0.0
+     */
+    protected const string DEFAULT_MESSAGE = 'The provided data cannot be decompressed.';
+
+}
