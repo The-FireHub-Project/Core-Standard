@@ -19,7 +19,7 @@ use FireHub\Core\Boundary\Type\DataStructure\Classification\ {
 };
 use FireHub\Core\Boundary\Capability\ {
     Access\KeyAccess, Access\PathAccess,
-    Conversion\Arrayable,
+    Conversion\Arrayable
 };
 
 /**
